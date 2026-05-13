@@ -42,7 +42,10 @@ botaoScanear.onabort = async () => {
     canvas.height = videoElemento.videoHeight;
 
     // reset para garantir que a foto nao saia invertida
-    contexto.setTransform(1,0,0,1,0,0);
+    // contexto.setTransform(1,0,0,1,0,0);
+    // reset para garantir que a foto nao saia invertida
+    contexto.translate(canvas.width, 0);
+    contexto.scale(-1, 1);
 
     // filtro de contraste e escala de cinza antes de tirar a foto
     // ajuda a evitar as letras aleatorias
